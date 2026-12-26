@@ -319,8 +319,7 @@ open an [issue](https://github.com/soyenriquerocha/game-architect/issues) with w
 
 Game Architect is part of the **Architect series**: Claude Code plugins that interview you and build with you, from
 agents for Instagram, YouTube, LinkedIn or TikTok to this one, which builds games. It was made by
-[Enrique Rocha](https://www.tododeia.com) (@soyenriquerocha) for the [tododeia](https://www.tododeia.com) community, as
-part of Claude Marathon 2026.
+[Enrique Rocha](https://www.tododeia.com) (@soyenriquerocha) for the [tododeia](https://www.tododeia.com) community.
 
 ## License
 
