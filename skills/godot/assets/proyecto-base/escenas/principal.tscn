@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://guiones/juego.gd" id="1"]
+[ext_resource type="Script" path="res://guiones/mar.gd" id="2"]
+[ext_resource type="Script" path="res://guiones/terreno.gd" id="3"]
+[ext_resource type="Script" path="res://guiones/paisaje.gd" id="4"]
+[ext_resource type="Script" path="res://guiones/barco.gd" id="5"]
+[ext_resource type="Script" path="res://guiones/clima.gd" id="6"]
+[ext_resource type="Script" path="res://guiones/camara.gd" id="7"]
+[ext_resource type="Script" path="res://guiones/sonido.gd" id="8"]
+[ext_resource type="Script" path="res://guiones/pantallas.gd" id="9"]
+[ext_resource type="Shader" path="res://sombreadores/cielo.gdshader" id="10"]
+[ext_resource type="Shader" path="res://sombreadores/mar.gdshader" id="11"]
+[ext_resource type="Shader" path="res://sombreadores/tierra.gdshader" id="12"]
+
+[sub_resource type="ShaderMaterial" id="cielo_material"]
+shader = ExtResource("10")
+
+[sub_resource type="Sky" id="cielo"]
+sky_material = SubResource("cielo_material")
+radiance_size = 3
+process_mode = 3
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 2
+sky = SubResource("cielo")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 3
+ssao_enabled = true
+ssao_radius = 2.0
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.04
+glow_blend_mode = 1
+fog_enabled = true
+fog_density = 0.001
+fog_aerial_perspective = 0.55
+fog_sky_affect = 0.0
+fog_sun_scatter = 0.12
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.08
+
+[sub_resource type="ShaderMaterial" id="mar_material"]
+shader = ExtResource("11")
+
+[sub_resource type="ShaderMaterial" id="tierra_material"]
+shader = ExtResource("12")
+
+[sub_resource type="BoxShape3D" id="casco"]
+size = Vector3(2.1, 1.3, 6.8)
+
+[node name="Juego" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+shadow_enabled = true
+shadow_blur = 1.4
+shadow_bias = 0.14
+shadow_normal_bias = 3.0
+directional_shadow_max_distance = 260.0
+light_angular_distance = 0.6
+
+[node name="Mar" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+physics_interpolation_mode = 2
+material_override = SubResource("mar_material")
+script = ExtResource("2")
+
+[node name="Terreno" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+material_override = SubResource("tierra_material")
+script = ExtResource("3")
+
+[node name="Paisaje" type="Node3D" parent="."]
+unique_name_in_owner = true
+physics_interpolation_mode = 2
+script = ExtResource("4")
+
+[node name="Barco" type="CharacterBody3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5")
+
+[node name="Forma" type="CollisionShape3D" parent="Barco"]
+position = Vector3(0, 0.1, 0.1)
+shape = SubResource("casco")
+
+[node name="Clima" type="Node3D" parent="." node_paths=PackedStringArray("ambiente", "sol")]
+unique_name_in_owner = true
+physics_interpolation_mode = 2
+script = ExtResource("6")
+ambiente = NodePath("../Ambiente")
+sol = NodePath("../Sol")
+
+[node name="Camara" type="Camera3D" parent="."]
+unique_name_in_owner = true
+physics_interpolation_mode = 2
+current = true
+near = 0.2
+far = 9000.0
+script = ExtResource("7")
+
+[node name="Sonido" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("8")
+
+[node name="Pantallas" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+script = ExtResource("9")

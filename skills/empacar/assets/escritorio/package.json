@@ -1,0 +1,37 @@
+{
+  "name": "juego",
+  "productName": "Juego",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juego 3D para computadora.",
+  "author": "Autor del juego",
+  "main": "principal.cjs",
+  "scripts": {
+    "abrir": "electron .",
+    "mac": "electron-builder --mac --publish never",
+    "windows": "electron-builder --win --publish never",
+    "linux": "electron-builder --linux --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "juego": { "titulo": "Juego", "pantallaCompleta": false },
+  "build": {
+    "appId": "com.ejemplo.juego",
+    "productName": "Juego",
+    "directories": { "output": "salida", "buildResources": "recursos" },
+    "files": ["principal.cjs", "juego/**/*"],
+    "publish": null,
+    "electronLanguages": ["es", "es-419", "es_419", "en", "en-US"],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    },
+    "mac": { "identity": "-", "target": ["dir"], "category": "public.app-category.games", "icon": "recursos/icono.png" },
+    "win": { "target": ["nsis"], "icon": "recursos/icono.png" },
+    "linux": { "target": ["AppImage"], "category": "Game", "icon": "recursos/icono.png" }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "opciones": ["Prender el farol", "Seguir a oscuras"],
+  "contra": ["Algo brilla y el rayo está frío", "La tormenta encima", "Queda un golpe"],
+  "valores": [[3, 0, 0], [1, 2, 3]]
+}

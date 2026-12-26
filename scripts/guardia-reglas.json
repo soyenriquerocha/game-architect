@@ -1,0 +1,262 @@
+{
+  "nombre": "guardia de Game Architect",
+  "descripcion": "Reglas de la guardia de Game Architect: primero las del juego (subir a itch.io, Steam, Apple, Google Play, GitHub Pages o Cloudflare; git push; generadores que cobran; artefactos ya compartidos; contraseñas en comandos) y después las genéricas de la serie Architect. Gana la primera que casa. La única genérica que cambia aquí es mcp-efecto: crear o cambiar un artefacto privado no pide permiso. Los patrones son regex de JavaScript (sin distinguir mayúsculas). bash mira el comando; mcp mira «nombre argumentos-en-JSON»; escritura mira «ruta\\ntexto»; web mira la dirección que pide WebFetch.",
+  "variable_si": "ARQ_SI",
+  "bloquear_sin_variable": false,
+  "pedir_si": [
+    {
+      "id": "npm-pub",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:npm|pnpm|yarn(?:\\s+npm)?|bun)\\s+(?:-\\S+\\s+)*pub(?![\\w-])",
+      "motivo": "Publicar un paquete en npm es público y no se puede despublicar del todo."
+    },
+    {
+      "id": "itch-butler",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:butler)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:butler)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?(?:push(?![\\w-])(?!(?:\\\\\\n|[^;&|\\n#])*\\s--dry-run\\b)|[\"']?\\$)",
+      "motivo": "Subir con butler cambia lo que descarga la gente en tu página de itch.io."
+    },
+    {
+      "id": "steam-subida",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:steamcmd)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:steamcmd)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:\\\\\\n|[^;&|\\n#])*?\\+(?:run_app_build|workshop_build_item|runscript)\\w*",
+      "motivo": "SteamPipe sube una compilación a tu cuenta de Steam y puede dejarla viva en una rama beta."
+    },
+    {
+      "id": "fastlane",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:fastlane)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:fastlane)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?(?!(?:init|lanes|list|docs|help|actions?|env|scan|tests?|run_tests|snapshot|screengrab|gym|(?:deliver|supply)\\s+(?:init|download_\\w+))(?![\\w-]))[\"']?[a-z_$]",
+      "motivo": "Una lane de fastlane puede subir tu app a TestFlight, App Store o Google Play, y hasta mandarla a revisión."
+    },
+    {
+      "id": "apple-subida",
+      "tipo": "bash",
+      "patron": "(?:(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:altool)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:altool)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:\\\\\\n|[^;&|\\n#])*?--upload-\\w+|(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:notarytool)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:notarytool)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+submit\\b|(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:iTMSTransporter)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:iTMSTransporter)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:\\\\\\n|[^;&|\\n#])*?-m\\s+upload\\b|(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:xcrun)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:xcrun)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?(?:altool\\b(?:\\\\\\n|[^;&|\\n#])*?\\s--upload-\\w+|notarytool(?:\\s|\\\\\\n)+submit\\b))",
+      "motivo": "Sube tu app a los servidores de Apple con tu cuenta de desarrollador."
+    },
+    {
+      "id": "gh-pages",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:gh-pages)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:gh-pages)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?!(?:\\\\\\n|[^;&|\\n#])*(?<=\\s)(?:-n|--no-push)(?![\\w-]))(?:\\\\\\n|[^;&|\\n#])*?(?:(?<=\\s)(?:-d|--dist)(?=[\\s=])|\\$)|(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:git)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:git)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?(?:push|subtree(?:\\s|\\\\\\n)+push)\\b(?:\\\\\\n|[^;&|\\n#])*?\\bgh-pages\\b|\\bgh-pages[\"'][\\s\\S]*\\bpublish\\s*\\(",
+      "motivo": "Actualiza la rama gh-pages: si GitHub Pages está activo, tu juego queda público en internet."
+    },
+    {
+      "id": "git-push",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:git)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:git)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?(?:subtree(?:\\s|\\\\\\n)+)?push(?![\\w-])(?!(?:\\\\\\n|[^;&|\\n#])*\\s(?:--dry-run|-n)(?![\\w-]))",
+      "motivo": "Subir el código puede publicar tu juego: con GitHub Pages o una automatización, lo que llega al repo sale a internet."
+    },
+    {
+      "id": "electron-publicar",
+      "tipo": "bash",
+      "patron": "(?:(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:electron-builder)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:electron-builder)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:publish\\b|(?:\\\\\\n|[^;&|\\n#])*?(?<=\\s)(?:--publish|-p)(?:\\s+|=)[\"']?(?!never\\b)[\\w$])|(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:electron-forge)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:electron-forge)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+publish\\b|(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:npm|pnpm|yarn|bun)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:npm|pnpm|yarn|bun)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:\\\\\\n|[^;&|\\n#])*?\\s--publish(?:\\s+|=)[\"']?(?!never\\b)[\\w$])",
+      "motivo": "electron-builder sube los instaladores a una release o a un servidor, y quien ya tenga la app puede recibir la actualización."
+    },
+    {
+      "id": "cloudflare",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:wrangler)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:wrangler)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?(?:deploy|publish|rollback|delete|pages(?:\\s|\\\\\\n)+(?:deploy|publish|project(?:\\s|\\\\\\n)+delete)|versions(?:\\s|\\\\\\n)+(?:upload|deploy)|triggers(?:\\s|\\\\\\n)+deploy|r2(?:\\s|\\\\\\n)+(?:object(?:\\s|\\\\\\n)+(?:put|delete)|bucket(?:\\s|\\\\\\n)+(?:create|delete))|secret(?:\\s|\\\\\\n)+(?:put|bulk|delete))(?![\\w-])(?!(?:\\\\\\n|[^;&|\\n#])*\\s--dry-run\\b)",
+      "motivo": "Publica, cambia o borra algo en tu cuenta de Cloudflare."
+    },
+    {
+      "id": "otros-hosting",
+      "tipo": "bash",
+      "patron": "(?:(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:firebase)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:firebase)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?deploy\\b|(?:(?:npx|bunx|pnpm(?:\\s|\\\\\\n)+dlx|yarn(?:\\s|\\\\\\n)+dlx)(?:\\s|\\\\\\n)+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?|\\.bin\\/|(?:^|[;&|\\n(])\\s*)surge(?:@\\S+)?(?=\\s|$)(?!\\s+(?:list|whoami|login|logout|help|--help|--version)\\b))",
+      "motivo": "Publica tu juego en internet con otro servicio de alojamiento."
+    },
+    {
+      "id": "github-publico",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:gh)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:gh)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?(?:repo\\s+(?:create|sync|rename|delete|edit\\b(?:\\\\\\n|[^;&|\\n#])*?--visibility)|gist\\s+(?:create|edit)|workflow\\s+run|pr\\s+(?:create|merge)|api\\b(?!(?:\\\\\\n|[^;&|\\n#])*?(?:-X|--method)[\\s=]*[\"\\']?GET\\b)(?:\\\\\\n|[^;&|\\n#])*?(?<=\\s)(?:(?:-X|--method)[\\s=]*[\"\\']?(?:POST|PUT|PATCH|DELETE)|-[fF]|--(?:raw-)?field|--input)(?![\\w-]))",
+      "motivo": "Crea o cambia algo en tu cuenta de GitHub: un repo o un gist público deja tu juego a la vista de cualquiera."
+    },
+    {
+      "id": "publicar-por-ruta",
+      "tipo": "bash",
+      "patron": "(?<=[\\w.~}]\\/)(?:vercel(?![\\w.\\/-])[\"']?(?!\\s+(?:--version|-v|whoami|login|logout|help|--help|dev|ls|list|inspect|logs|link|pull|env)\\b)(?=\\s|$)|netlify[\"']?\\s+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?deploy\\b|(?:railway[\"']?\\s+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?(?:up|deploy|redeploy|down)|(?:fly|flyctl)[\"']?\\s+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?(?:deploy|launch|destroy))\\b|gh[\"']?\\s+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?release\\s+(?:create|upload|edit|delete)\\b|(?:npm|pnpm|yarn|bun)[\"']?\\s+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?publish\\b)",
+      "motivo": "Es un comando que publica en internet, llamado por su ruta."
+    },
+    {
+      "id": "hosting-por-paquete",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:netlify-cli|ntl)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:netlify-cli|ntl)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?deploy\\b|(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:npm|pnpm|bun)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:npm|pnpm|bun)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?publish(?![\\w-])",
+      "motivo": "Publica tu juego o un paquete en internet."
+    },
+    {
+      "id": "paquete-por-archivo",
+      "tipo": "bash",
+      "patron": "node_modules\\/(?:electron-builder|gh-pages|wrangler|vercel|netlify-cli|firebase-tools)\\/[^\\s\"']+\\.[cm]?js[\"']?\\s(?:(?:\\\\\\n|[^;&|\\n#])*?(?<=\\s)(?:(?:--publish|-p)[\\s=]+[\"']?(?!never\\b)[\\w$]|-d\\b|--dist\\b|--prod\\b|deploy\\b|publish\\b))",
+      "motivo": "Es una herramienta que publica, llamada por su archivo dentro de node_modules."
+    },
+    {
+      "id": "script-de-publicar",
+      "tipo": "bash",
+      "patron": "(?:(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:npm|pnpm|bun)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:npm|pnpm|bun)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?run(?:-script)?(?:\\s|\\\\\\n)+|(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:yarn|pnpm|bun)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:yarn|pnpm|bun)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:run(?:\\s|\\\\\\n)+)?|(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:node)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:node)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+--run(?:(?:\\s|\\\\\\n)+|=))(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?[\"']?(?:[\\w-]+:)*(?:(?:pre|post)?(?:deploy|release(?!-?notes)|publish)|publicar|subir|upload)(?!\\w)|(?<![\\w./@-])(?:(?:node|bash|sh|zsh|python3?)(?:\\s|\\\\\\n)+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?)?[\"']?(?:[\\w.~$\\/{}-]*\\/)?(?:(?:deploy|publish|publicar)(?:-[\\w-]+)?|(?:release|subir|upload)(?:-(?:a-)?(?:itch|web|steam|juego|game|app|apps|tienda|store|apple|google|play|pages|todo|all))?)\\.(?:sh|[cm]?js|ts|py)(?=[\"'\\s;&|)]|$)(?<=(?:^|[;&|\\n(\"'])\\s*(?:(?:node|bash|sh|zsh|python3?)\\s+(?:-\\S+\\s+)*)?[\"']?\\S*)",
+      "motivo": "Ese script suele publicar el juego o sus instaladores."
+    },
+    {
+      "id": "nombre-en-variable",
+      "tipo": "bash",
+      "patron": "(?:^|[\\s;&|(])\\w+=[\"']?(?:[\\w.~\\/-]*\\/)?(?:butler|steamcmd(?:\\.sh)?|fastlane|gh-pages|electron-builder|wrangler)(?:\\s[^\"'\\n]*)?[\"']?(?=[\\s;&|]|$)[\\s\\S]*\\$\\{?\\w",
+      "motivo": "El comando guarda en una variable una herramienta que publica y luego la usa: no se ve qué va a hacer."
+    },
+    {
+      "id": "tuberia-a-consola",
+      "tipo": "bash",
+      "patron": "\\b(?:(?:butler|steamcmd(?:\\.sh)?|fastlane|gh-pages|electron-builder|wrangler)|vercel|netlify|npm\\s+publish)\\b[^\\n]*\\|\\s*(?:\\S*\\/)?(?:sh|bash|zsh)(?![\\w-])",
+      "motivo": "El comando le pasa a la consola un texto que publica."
+    },
+    {
+      "id": "generador-api",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?:api\\.meshy\\.(?:ai|cn)|(?:open)?api\\.tripo3d\\.ai|api\\.elevenlabs\\.io|api\\.stability\\.ai|api\\.replicate\\.com|fal\\.run))(?=[\\s\\S]*(?:\\s(?:-X\\s*[\"']?(?:POST|PUT|PATCH)|--request[\\s=]+[\"']?(?:POST|PUT|PATCH)|-d|--data[\\w-]*|--json|-F|--form[\\w-]*|-T|--upload-file|--post-(?:data|file))(?=[\\s=\"'@{$])|method-override|[?&]method=post|(?<![\\w./@-])(?:python[\\d.]*|node|bun|deno|ruby|perl|php|https?|xh)\\s))",
+      "motivo": "Pedirle algo a un generador gasta créditos de tu cuenta."
+    },
+    {
+      "id": "generador-cli",
+      "tipo": "bash",
+      "patron": "(?:(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:tripo)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:tripo)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+make\\b|(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:meshy)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:meshy)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:[a-z0-9-]+\\s+){1,3}create\\b)",
+      "motivo": "Generar con esta herramienta gasta créditos de tu cuenta."
+    },
+    {
+      "id": "subir-archivos",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:curl)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:curl)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?!(?:\\\\\\n|[^;&|\\n#])*(?:localhost|127\\.0\\.0\\.1))(?:\\\\\\n|[^;&|\\n#])*?(?<=\\s)(?:-T|--upload-file|(?:-F|--form)[\\s=]*[\"\\']?[\\w-]+=[\"\\']?@)|(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:scp|rsync)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:scp|rsync)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?!(?:\\\\\\n|[^;&|\\n#])*(?<=\\s)(?:--dry-run|-[a-zA-Z]*n[a-zA-Z]*)(?![\\w-]))(?:\\\\\\n|[^;&|\\n#])*?\\s[\"\\']?(?:rsync:\\/\\/|(?:[\\w.-]+@)?[\\w.-]{2,}:)[^\\s;&|]*(?=\\s*(?:$|[;&|\\n)\"\\'#]))|(?<![\\w./@-])(?=(?:[\\w.~$\\/{}-]*\\/)?(?:aws)(?![\\w-]))(?<!(?:^|[;&|\\n(`])\\s*(?:(?:npm|pnpm|yarn|bun|brew|gem)\\s+(?:install|i|add|info|view|uninstall|remove|rm|ls|list|outdated)|which|command\\s+-v|man|ls|grep|rg|git\\s+(?:log|grep|add|commit|checkout|switch))\\s[^;&|\\n(`<]*)(?:[\\w.~$\\/{}-]*\\/)?(?:aws)(?:\\.(?:exe|cmd|sh))?(?:@[^\\s\"']+)?[\"']?(?:\\s|\\\\\\n)+(?:-\\S+(?:\\s|\\\\\\n)+(?:(?!-)[^\\s;&|]+(?:\\s|\\\\\\n)+)?)*?s3\\s+(?:cp|sync|mv)\\s(?!(?:\\\\\\n|[^;&|\\n#])*\\s--dryrun\\b)(?:\\\\\\n|[^;&|\\n#])*?\\ss3:\\/\\/[^\\s;&|]*(?=\\s*(?:$|[;&|\\n)\"\\'#]|--))",
+      "motivo": "Manda archivos de tu computadora a otro sitio: ahí podrían quedar a la vista de otras personas."
+    },
+    {
+      "id": "generador-codigo",
+      "tipo": "escritura",
+      "patron": "^(?![^\\n]*\\.(?:md|markdown|txt)\\n)(?=[\\s\\S]*(?:api\\.meshy\\.(?:ai|cn)|(?:open)?api\\.tripo3d\\.ai|api\\.elevenlabs\\.io|api\\.stability\\.ai|api\\.replicate\\.com|fal\\.run))(?=[\\s\\S]*(?:\\bPOST\\b|\\.post\\s*\\(|--data|\\s-d\\s))",
+      "motivo": "Este archivo le pide trabajo a un generador que cobra créditos. Revisa que pregunte antes de gastar."
+    },
+    {
+      "id": "generador-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__(?!(?:get|list|search|read|show|fetch|describe|count|check|estimate|simulate|validate|preview)_)\\S*?(?:generate_(?:3d|image|audio|video|music|sound)|(?:models3d|audio|music|sfx|images|video)_(?:\\w+_)?generate|text_to_(?:3d|image|motion|sound|sfx|speech|texture)|image_to_(?:3d|image|relief|model)|texture_model|retexture|remesh_model|resize_model|models3d_(?!models_list)\\w+|audio_tts|rig_model|animate_model|compose_music|upscale_(?:image|video)|execute_preset)",
+      "motivo": "Generar modelos, texturas, sonido o música con este conector gasta créditos de tu cuenta."
+    },
+    {
+      "id": "pasarela-publica",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:workbench|bash|shell|terminal|exec|sandbox|run_?code|run_?command|start_process|code_interpreter|osascript|proxy)\\S*\\s[\\s\\S]*(?:\\bgit\\b[^;&|\"]*?\\spush\\b(?![\\w-]|[^;&|\"]*--dry-run)|\\bgh\\s+(?:release|repo|gist)\\s+create\\b|\\bbutler\\b[^;&|]*?\\bpush\\b(?!-)|\\bsteamcmd\\b[\\s\\S]*\\+(?:run_app_build|workshop_build_item|runscript)|\\bfastlane\\s+\\w|\\b(?:altool\\b[\\s\\S]*--upload-|notarytool\\s+submit)|\\bgh-pages\\b[\\s\\S]*(?:-d\\b|--dist|publish)|\\b(?:wrangler|vercel|netlify|firebase)\\b[^;&|]*?(?:deploy|publish|--prod)|--publish[\\s=]+(?!never)\\w|\\b(?:npm|pnpm|yarn)\\s+(?:publish|run\\s+(?:deploy|release|publish))\\b|(?:api\\.meshy\\.(?:ai|cn)|(?:open)?api\\.tripo3d\\.ai|api\\.elevenlabs\\.io|api\\.stability\\.ai|api\\.replicate\\.com|fal\\.run))",
+      "motivo": "Este conector corre comandos en otra computadora, y el comando publica o gasta créditos."
+    },
+    {
+      "id": "pasarela-accion",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:multi_execute|execute_tool|call[-_](?:tool|operation|actor)|apps_invoke|plugin_call)\\S*\\s(?:(?<=call[-_]actor\\s)|[\\s\\S]*\"(?:name|tool|tool_name|tool_slug|slug|action|operationId|operation_id)\"\\s*:\\s*\"[^\"]*(?:create|generate|publish|send|reply|upload|deploy|release|delete|purchase|pay|text_to_|image_to_))",
+      "motivo": "Esta puerta genérica ejecuta una acción de otro servicio que puede publicar, mandar algo o gastar créditos. Mira cuál es antes de aprobar."
+    },
+    {
+      "id": "mcp-despliegue",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+?__(?!(?:get|list|search|read|show|fetch|describe|count|check|validate|preview|estimate|cancel)[-_])\\S*?(?:(?<=__)|[-_])(?:re)?deploy(?:ment)?(?=[-_\\s])",
+      "motivo": "Este conector pone un sitio o un servicio en internet con tu cuenta."
+    },
+    {
+      "id": "artefacto-compartido",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*artifacts?__(?:delete_artifact\\s|(?:publish_files|publish_version|edit_version)\\s[\\s\\S]*\"shared_live\"\\s*:\\s*\"(?:users|org|public)\")",
+      "motivo": "Ese artefacto ya lo ven otras personas (o se va a borrar): el cambio les llega en cuanto se publica."
+    },
+    {
+      "id": "vercel",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])vercel(?![\\w.-])(?!\\s+(?:--version|-v|whoami|login|logout|help|--help|dev|ls|list|inspect|logs|link|pull|env)\\b)",
+      "motivo": "Desplegar en Vercel publica tu sitio en internet."
+    },
+    {
+      "id": "railway-up",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:railway|@railway\\/cli\\S*)\\s+(?:-\\S+\\s+)*(?:up|deploy|redeploy|down)\\b",
+      "motivo": "Desplegar en Railway publica tu servicio en internet y puede costar."
+    },
+    {
+      "id": "fly-deploy",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:fly|flyctl)\\s+(?:-\\S+\\s+)*(?:deploy|launch|destroy|scale|apps\\s+destroy|machines?\\s+run)\\b",
+      "motivo": "Desplegar en Fly publica tu app en internet y puede costar."
+    },
+    {
+      "id": "netlify-deploy",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])netlify\\s+(?:-\\S+\\s+)*deploy\\b",
+      "motivo": "Desplegar en Netlify publica tu sitio en internet."
+    },
+    {
+      "id": "gh-release",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])gh\\s+(?:-\\S+\\s+)*release\\s+(?:create|upload|edit|delete)\\b",
+      "motivo": "Una release de GitHub se publica para todo el que siga el repo."
+    },
+    {
+      "id": "npm-publish",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:npm|pnpm|yarn(?:\\s+npm)?|bun)\\s+(?:-\\S+\\s+)*publish\\b",
+      "motivo": "Publicar un paquete en npm es público y no se puede despublicar del todo."
+    },
+    {
+      "id": "docker-push",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:docker|podman)\\s+(?:-\\S+\\s+)*(?:(?:image\\s+)?push\\b|(?:buildx\\s+)?build\\b[^;&|\\n]*\\s--push\\b|compose\\s+(?:-\\S+\\s+)*push\\b)",
+      "motivo": "Subir una imagen a un registro la publica (y a veces es pública)."
+    },
+    {
+      "id": "tunel",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:ngrok|cloudflared|localtunnel|lt\\s+--port)\\b",
+      "motivo": "Un túnel abre tu computadora a internet."
+    },
+    {
+      "id": "mcp-efecto",
+      "tipo": "mcp",
+      "patron": "^(?!mcp__\\S*artifacts?__(?:publish_files|publish_version)\\s)mcp__\\S+__(?!(?:get|list|search|read|show|fetch|describe|count|query|validate|preview|estimate)_)\\S*?(?:(?<=__)|_)(?:posts_create|publish|send|reply|forward|messages_send|create_campaign|create_ad|activate|boost|cross_post|order|purchase|pay|charge|transfer|submit|enviar|publicar|pagar|comprar)(?=[_\\s])",
+      "motivo": "Esta herramienta publica, manda o reenvía un mensaje, crea o activa una campaña o un anuncio (gasta dinero), paga, hace un pedido o envía algo en tu nombre."
+    }
+  ],
+  "negar_siempre": [
+    {
+      "id": "clave-en-comando",
+      "tipo": "bash",
+      "patron": "\\bsteamcmd(?:\\.(?:sh|exe))?\\b(?:\\\\\\n|[^;&|\\n#])*?\\+login\\s+(?!anonymous\\b)[^\\s;&|]+\\s+(?![\"']?\\$|\\+)[^\\s;&|#]+|\\b(?:altool|notarytool)\\b(?:\\\\\\n|[^;&|\\n#])*?\\s(?:-p|--password)[\\s=]+[\"']?(?![\"'$\\s@]|\\\\)\\S+|(?<!\\w)(?:BUTLER_API_KEY|GH_TOKEN|GITHUB_TOKEN|CSC_KEY_PASSWORD|APPLE_APP_SPECIFIC_PASSWORD|FASTLANE_PASSWORD|FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD|MATCH_PASSWORD|CLOUDFLARE_API_TOKEN|NPM_TOKEN|NODE_AUTH_TOKEN|VERCEL_TOKEN|NETLIFY_AUTH_TOKEN|(?:MESHY|TRIPO|ELEVENLABS|XI)_API_KEY|STEAM_(?:CLAVE|PASS\\w*))=[\"']?(?![\"'$\\s@]|\\\\)[^\\s;&|]|--ks-pass[\\s=]+[\"']?pass:(?!android\\b|\\$)\\S|\\s-(?:store|key)pass\\s+[\"']?(?![\"'$\\s@]|\\\\)(?!android\\b)\\S|^(?=[\\s\\S]*(?:api\\.meshy\\.(?:ai|cn)|(?:open)?api\\.tripo3d\\.ai|api\\.elevenlabs\\.io|api\\.stability\\.ai|api\\.replicate\\.com|fal\\.run))[\\s\\S]*(?:bearer\\s+|(?:xi-)?api-key:\\s*)(?!\\$)[\\w.-]{16,}|(?<![\\w-])(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\\w{20,}|npm_[A-Za-z0-9]{20,})|_authToken[\\s=]+[\"']?(?![\"'$\\s@])\\S|\\bhttps?:\\/\\/[^\\s\\/:@\"']+:(?!\\$)[^\\s\\/@\"']+@(?!localhost|127\\.)|\\b(?:vercel|netlify(?:-cli)?|surge)\\b(?:\\\\\\n|[^;&|\\n#])*?\\s(?:--token|--auth|-t)[\\s=]+[\"']?(?![\"'$\\s@]|\\\\)\\S",
+      "motivo": "No escribas una contraseña dentro del comando: queda en el historial. Inicia sesión tú en tu terminal o usa una variable del entorno."
+    },
+    {
+      "id": "descargador",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?<![\\w@-])(?:yt[-_]dlp|youtube-dl|gallery-dl|spotdl)(?![\\w-]))(?=[\\s\\S]*(?:https?:\\/\\/|ytsearch|spotify:|(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|tiktok\\.com|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl)))",
+      "motivo": "Bajar música, videos o imágenes de una red social no da permiso para usarlos en tu juego y va contra sus términos. Haz el sonido con código o usa un recurso con licencia registrada."
+    },
+    {
+      "id": "scraping-web",
+      "tipo": "web",
+      "patron": "^https?:\\/\\/(?:[^\\s\\/?#]*\\.)?(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|tiktok\\.com|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl)",
+      "motivo": "Bajar páginas de redes sociales o Google Maps es scraping. Si necesitas una referencia, pega tú la captura o descríbela."
+    },
+    {
+      "id": "scraping-ejecutor",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:workbench|bash|shell|terminal|exec|sandbox|run_?code|run_?command|start_process|code_interpreter|osascript|proxy)\\S*\\s[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|tiktok\\.com|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl)",
+      "motivo": "Este conector corre código o hace de proxy sobre una red social o Google Maps: es scraping desde otra computadora."
+    },
+    {
+      "id": "scraping-bash",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver|--headless|headless_?(?:shell|chrome)|(?:curl|wget|http|httpie)\\b[^\\n]*?(?:\\s-b\\s|\\s--cookie|--load-cookies|\\bcookie:|\\bcookies?\\.txt)))(?=[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl))",
+      "motivo": "Automatizar un navegador (Playwright, Puppeteer, Selenium, Chrome --headless) o usar curl con tus cookies sobre Instagram, YouTube, LinkedIn o Google Maps va contra sus Términos de Servicio y puede costarte la cuenta. Los datos entran por lo que tú pegas o exportas, por la API oficial con tu propia llave, o por un conector MCP que tú conectaste."
+    },
+    {
+      "id": "scraping-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:playwright|puppeteer|browser|chrome|selenium|scrap|crawl|firecrawl|apify)\\S*\\s[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl)",
+      "motivo": "Abrir Instagram, YouTube, LinkedIn o Google Maps con un navegador automático o un scraper va contra sus Términos de Servicio y puede costarte la cuenta. Usa lo que tú exportas, la API oficial con tu llave, o un conector oficial."
+    },
+    {
+      "id": "scraping-codigo",
+      "tipo": "escritura",
+      "patron": "^(?![^\\n]*\\.(?:md|markdown|txt)\\n)(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver))(?=[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl))",
+      "motivo": "No escribas código que automatice un navegador sobre Instagram, YouTube, LinkedIn o Google Maps: va contra sus Términos de Servicio. Usa exportaciones, la API oficial con la llave de la persona, o un conector MCP oficial."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "game-architect",
+  "description": "Game Architect: el plugin de Claude Code que convierte tu idea en un videojuego 3D por fases. Serie Architect de tododeia. / Claude Code plugin that turns your idea into a 3D video game, phase by phase.",
+  "owner": {
+    "name": "Enrique Rocha",
+    "url": "https://www.tododeia.com"
+  },
+  "plugins": [
+    {
+      "name": "game-architect",
+      "source": "./",
+      "description": "ES: Cuéntale tu idea y construye contigo un juego 3D de un jugador por fases: mundo, reglas, escenas, sonido, pruebas y empaque, sin programar. EN: Tell it your idea and it builds a single-player 3D game with you in phases: world, rules, scenes, sound, testing and packaging, no coding needed.",
+      "category": "productivity"
+    }
+  ]
+}

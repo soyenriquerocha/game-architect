@@ -1,0 +1,11 @@
+{
+  "appId": "com.ejemplo.juego",
+  "appName": "Juego",
+  "webDir": "www",
+  "backgroundColor": "#0b1a22",
+  "loggingBehavior": "debug",
+  "ios": { "contentInset": "never", "scrollEnabled": false },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "initialViewportFitValueHint": "cover", "style": "DARK", "hidden": true, "animation": "NONE" }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "TIPO": "juego",
+  "IDEA": "Quiero un juego de una isla con un barco.",
+  "NOMBRE_JUEGO": "La isla que cambia de lugar",
+  "NOMBRE": "Ana",
+  "VERBO": "navegar",
+  "BUCLE": "Tú navegas entre corrientes hacia la isla, luego bajas a buscar una pista, para poder seguirla antes de que vuelva a moverse.",
+  "SITUACIONES": [
+    "Mar en calma, para aprender a girar.",
+    "Una corriente que empuja hacia las rocas.",
+    "Niebla: hay que guiarse por una campana.",
+    "Tormenta con olas altas y poca vista.",
+    "Una entrada estrecha para llegar a la orilla."
+  ],
+  "META": "Reunir las tres pistas y llegar al faro.",
+  "DERROTA": "El barco se rompe tras tres golpes; vuelves al último muelle.",
+  "EMOCION": "asombro",
+  "LUGAR": "La cubierta de un barco pequeño frente a una isla con un faro apagado",
+  "DESTINO": "artefacto",
+  "ESTILO": "Colores cálidos de tarde, formas simples y mar con espuma clara",
+  "TAMANO": "S",
+  "CAMARA": "Detrás del barco, un poco alta; se acerca al bajar a tierra.",
+  "RITMO": "Tranquilo, con un tramo de tormenta a la mitad.",
+  "PANORAMA": [
+    "La isla cambia de lugar cada noche.",
+    "Un faro apagado es lo único que se queda visible.",
+    "Los barcos que la buscan siguen el sonido de una campana."
+  ],
+  "REGLAS_MUNDO": [
+    "La isla se mueve cuando la campana deja de sonar.",
+    "La luz del faro la detiene."
+  ],
+  "PODER": "Tocar la campana detiene la isla un momento, pero atrae la tormenta.",
+  "GRUPOS": ["Los fareros: dejaron marcas de pintura blanca en las rocas."],
+  "RUMOR": ["Dicen que la isla huye de alguien."],
+  "ABIERTO": ["¿Quién apagó el faro?"],
+  "PARA_DESPUES": ["Más islas.", "Jugar con otra persona."],
+  "TRATO": "tú"
+}

@@ -1,0 +1,23 @@
+// Copyright (c) 2026 Enrique Rocha (@soyenriquerocha) · tododeia.com
+// SPDX-License-Identifier: MIT
+//
+// texturas.js: superficies calculadas, sin imágenes. Copia a juego/texturas.js las que uses. Leen la posición en el mundo
+// (vWP), así que no necesitan coordenadas de textura y no se estiran. Todo detalle se apaga antes de medir menos que un
+// píxel (fwidth): si no, a lo lejos hormiguea.
+import * as THREE from 'three';
+
+const v = c => { const k = new THREE.Color(c); return `vec3(${[k.r, k.g, k.b].map(x => x.toFixed(4)).join(',')})`; }, f = x => Number(x).toFixed(3);
+// Elige el plano según hacia dónde mira la cara: pared de frente, pared de lado o piso. sQ son metros sobre la superficie.
+const PLANO = `vec3 sN=normalize(inverseTransformDirection(normalize(vNormal),viewMatrix)), sA=abs(sN); vec2 sQ=sA.y>.7?vWP.xz:sA.x>sA.z?vWP.zy:vWP.xy; float sPx=length(fwidth(sQ));`;
+const mat = (mundo, rough, partes) => mundo.material(new THREE.MeshStandardMaterial({ roughness: rough }), { pars: 'float sH=0.; vec2 sG=vec2(0.);', ...partes, normal: `{ vec3 dX=dFdx(vWP),dY=dFdy(vWP); float a=dFdx(sH),b=dFdy(sH); vec3 n0=inverseTransformDirection(normal,viewMatrix), r1=cross(dY,n0), r2=cross(n0,dX); float d=dot(dX,r1); vec3 g=sign(d)*(a*r1+b*r2); normal=normalize((viewMatrix*vec4(abs(d)*n0-g,0.)).xyz); }` });
+
+/** Muro de ladrillo o piedra. alto y ancho en metros por pieza. */
+export const ladrillo = (mundo, { color = '#a4583c', junta = '#c9bda8', alto = .16, ancho = .4 } = {}) => mat(mundo, .92, { color: `{ ${PLANO} vec2 t=vec2(${f(ancho)},${f(alto)}), q=sQ/t; q.x+=.5*mod(floor(q.y),2.); vec2 c=floor(q), e=(.5-abs(fract(q)-.5))*t; float az=h21(c), b=smoothstep(.006,.02+sPx,min(e.x,e.y)), lejos=smoothstep(.06,.02,sPx); vec3 l=${v(color)}*(.72+.5*az)*(.85+.3*vnoise(sQ*23.)); diffuseColor.rgb=mix(mix(${v(junta)},${v(color)}*.95,.72),mix(${v(junta)},l,b),lejos); diffuseColor.rgb*=.82+.3*fbm(sQ*.6); sH=(b*(.8+.2*az)+.2*vnoise(sQ*31.))*.010*lejos; }` });
+/** Tablones. a lo largo de x; `ancho` es el de cada tabla. */
+export const tablones = (mundo, { color = '#8d6a45', ancho = .22, largo = 2.4 } = {}) => mat(mundo, .8, { color: `{ ${PLANO} vec2 q=vec2(sQ.x/${f(largo)},sQ.y/${f(ancho)}); q.x+=h21(vec2(floor(q.y),3.)); vec2 c=floor(q); float az=h21(c), e=min((.5-abs(fract(q.y)-.5))*${f(ancho)},(.5-abs(fract(q.x)-.5))*${f(largo)}), b=smoothstep(.003,.012+sPx,e), cerca=smoothstep(.03,.004,sPx), veta=vnoise(vec2(sQ.x*2.+az*40.,sQ.y*60.+3.*vnoise(sQ*vec2(1.5,6.)))); diffuseColor.rgb=${v(color)}*(.68+.5*az)*mix(1.,.72+.5*veta,cerca)*mix(.35,1.,b); sH=(b+.12*veta*cerca)*.008; }` });
+/** Tejas o escamas: arcos encimados por hileras. */
+export const tejas = (mundo, { color = '#b0503a', paso = .3 } = {}) => mat(mundo, .85, { color: `{ ${PLANO} vec2 q=sQ/${f(paso)}; q.y*=1.25; float fila=floor(q.y); q.x+=.5*mod(fila,2.); vec2 c=vec2(floor(q.x),fila), k=vec2(fract(q.x)-.5,fract(q.y)); float borde=k.y-(.42-sqrt(max(0.,.25-k.x*k.x))*.8), dentro=smoothstep(0.,.06+sPx*3.,borde); float az=h21(dentro>.5?c:c+vec2(.5,-1.)); diffuseColor.rgb=${v(color)}*(.7+.5*az)*mix(.45,1.,smoothstep(-.02,.22,abs(borde))); sH=(dentro*(1.-k.y*.7))*.018*smoothstep(.12,.03,sPx); }` });
+/** Metal gastado: brilla en lo limpio y se opaca en las manchas. */
+export const metal = (mundo, { color = '#8f989c', oxido = '#8a4a26', gasto = .45 } = {}) => { const m = mat(mundo, .38, { color: `{ ${PLANO} float s=smoothstep(${f(1 - gasto)},${f(1.12 - gasto)},fbm(sQ*1.7)+.25*vnoise(sQ*9.)+.12); diffuseColor.rgb=mix(${v(color)}*(.9+.2*vnoise(vec2(sQ.x*3.,sQ.y*90.))),${v(oxido)}*(.6+.7*vnoise(sQ*14.)),s); sG.x=s; sH=s*.004*vnoise(sQ*40.); }`, rough: 'roughnessFactor=mix(roughnessFactor,.95,sG.x);' }); m.metalness = .75; return m; };
+/** Letrero con texto. Se dibuja en un lienzo, así que funciona sin fuentes de fuera. */
+export function letrero(mundo, texto, { ancho = 2, alto = .6, fondo = '#23404a', tinta = '#ffe9b8' } = {}) { const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * alto / ancho); const g = c.getContext('2d'); g.fillStyle = fondo; g.fillRect(0, 0, c.width, c.height); g.strokeStyle = tinta; g.lineWidth = 8; g.strokeRect(14, 14, c.width - 28, c.height - 28); let t = c.height * .55; do g.font = `700 ${t}px system-ui,sans-serif`; while (g.measureText(texto).width > c.width - 70 && (t *= .92) > 12); g.fillStyle = tinta; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(texto, c.width / 2, c.height * .53); const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; const m = new THREE.Mesh(new THREE.BoxGeometry(ancho, alto, .08), mundo.material(new THREE.MeshStandardMaterial({ map: x, roughness: .8 }))); m.castShadow = m.receiveShadow = true; return m; }

@@ -1,0 +1,39 @@
+/*
+ * Copyright (c) 2026 Enrique Rocha (@soyenriquerocha)
+ * SPDX-License-Identifier: MIT
+ * id: er-04c90385
+ */
+:root{--tinta:#f3fbff;--fondo:#10303acc;--acento:#ffd166;--sobre-acento:#2b2110;--letra:system-ui,"Avenir Next","Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#7fa6b5;color:var(--tinta);font:500 18px/1.4 var(--letra);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+#vista{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+.pantalla{position:fixed;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px;max-height:100dvh;overflow:auto}
+.abajo{left:max(8px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));max-width:min(560px,calc(100vw - 16px));background:var(--fondo);border-radius:16px}
+.centro{left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 32px));background:var(--fondo);border-radius:16px}
+h1{margin:0;font-size:clamp(48px,9vw,104px);line-height:.95;letter-spacing:-.04em;font-weight:700}
+h2{margin:0;font-size:32px;line-height:1.1;letter-spacing:-.02em}
+p{margin:0;max-width:34em;text-wrap:pretty}
+button{font:inherit;color:inherit;background:#0b2630c8;border:0;border-radius:999px;min-height:48px;padding:10px 22px;cursor:pointer}
+button:hover{background:#0b2630}
+button.principal{background:var(--acento);color:var(--sobre-acento);font-weight:700}
+button.principal:hover{filter:brightness(1.07)}
+button:focus-visible,input:focus-visible,#vista:focus-visible{outline:3px solid #fff;outline-offset:3px}
+label{display:flex;align-items:center;gap:12px;min-height:44px;width:100%}
+input[type=range]{flex:1;min-width:0;height:44px;accent-color:var(--acento)}
+select{font:inherit;min-height:48px;max-width:100%;padding:0 12px;border-radius:10px;border:2px solid #fff6;background:#16323c;color:#fff}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--acento)}
+.marcador{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));pointer-events:none}
+.marcador p{background:var(--fondo);border-radius:14px;padding:8px 14px}
+.marcador b{display:block;font-size:clamp(28px,4vw,44px);line-height:1;font-variant-numeric:tabular-nums}
+.marcador button{pointer-events:auto}
+#aviso{position:fixed;left:50%;top:22%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);text-align:center;font-size:clamp(20px,2.6vw,30px);font-weight:700;background:var(--fondo);border-radius:14px;padding:8px 18px;opacity:0;transition:opacity .3s;pointer-events:none}
+#aviso.visible{opacity:1}
+body[data-en=fin] #aviso{opacity:0} /* en pantallas bajas taparía el título del final */
+#carga{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:#24525f}
+.tactil{position:fixed;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));pointer-events:none}
+.palanca{width:132px;height:132px;border-radius:50%;background:#0b263055;border:2px solid #ffffff80;display:grid;place-items:center;pointer-events:auto;touch-action:none}
+.palanca i{width:56px;height:56px;border-radius:50%;background:#ffffffc0}
+.botones-tactil{display:flex;gap:14px;margin-left:auto}
+.botones-tactil button{min-width:76px;min-height:76px;padding:8px;pointer-events:auto;touch-action:none;border:2px solid #ffffff80}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,6 @@
+# Caché que Godot rehace solo
+.godot/
+# Juegos exportados y contraseñas de firma
+salida/
+export_credentials.cfg
+.DS_Store

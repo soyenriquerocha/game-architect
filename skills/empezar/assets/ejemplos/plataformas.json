@@ -1,0 +1,36 @@
+{
+  "TIPO": "juego",
+  "IDEA": "Uno de saltar plataformas, como los de siempre, con algo de pelea.",
+  "NOMBRE_JUEGO": "Azotea Norte",
+  "VERBO": "saltar",
+  "BUCLE": "Tú saltas de techo en techo, luego recoges faroles, para poder prender la antena antes del amanecer.",
+  "SITUACIONES": [
+    "Huecos que crecen poco a poco.",
+    "Techos que se inclinan al pisarlos.",
+    "Viento que empuja a mitad del salto.",
+    "Un vigilante que hay que esquivar o aturdir.",
+    "Una subida larga sin suelo abajo."
+  ],
+  "META": "Prender la antena del techo más alto.",
+  "DERROTA": "Amanece antes de llegar; caer solo te regresa al último techo firme.",
+  "EMOCION": "vértigo alegre",
+  "LUGAR": "Los techos de una ciudad de lámina y ropa tendida, de noche",
+  "DESTINO": "web",
+  "ESTILO": "Noche azul con ventanas ámbar, formas de juguete y sombras suaves",
+  "TAMANO": "S",
+  "EDAD": "10+",
+  "SENSIBLE": "violencia",
+  "CAMARA": "Atrás y arriba, lo bastante lejos para ver dónde caes.",
+  "RITMO": "Rápido, con un respiro en cada techo grande.",
+  "PANORAMA": [
+    "La ciudad se queda sin luz cada noche.",
+    "Los faroles guardan la luz del día anterior."
+  ],
+  "REGLAS_MUNDO": ["Un farol prendido hace firme el techo donde está."],
+  "PODER": "Soltar un farol da un salto doble, pero pierdes esa luz.",
+  "GRUPOS": ["Los vigilantes: apagan todo lo que brilla."],
+  "RUMOR": ["Alguien vive dentro de la antena."],
+  "ABIERTO": ["¿Por qué los vigilantes le temen a la luz?"],
+  "PARA_DESPUES": ["Un segundo barrio.", "Jefe final."],
+  "TRATO": "tú"
+}

@@ -1,0 +1,12 @@
+# Llaves: nunca a git
+.env
+.env.*
+!.env.example
+# Lo que se vuelve a crear
+node_modules/
+salida/
+# Copias que deja el instalador antes de pisar un archivo
+.respaldo/
+# Sistema
+.DS_Store
+Thumbs.db

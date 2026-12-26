@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "game-architect",
+  "displayName": "Game Architect",
+  "version": "1.0.0",
+  "description": "Te entrevista sobre tu idea y construye contigo un videojuego 3D por fases: mundo, reglas, escenas, sonido y pruebas, sin que programes. Tú lo juegas antes de avanzar y nada se sube ni gasta créditos sin tu «sí».",
+  "author": {
+    "name": "Enrique Rocha",
+    "url": "https://www.tododeia.com"
+  },
+  "homepage": "https://github.com/soyenriquerocha/game-architect",
+  "repository": "https://github.com/soyenriquerocha/game-architect",
+  "license": "MIT",
+  "keywords": [
+    "tododeia",
+    "claude-code",
+    "agentes",
+    "videojuegos",
+    "threejs",
+    "godot"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "network": {
+    "hosts": [
+      "cdn.jsdelivr.net",
+      "registry.npmjs.org"
+    ]
+  }
+}

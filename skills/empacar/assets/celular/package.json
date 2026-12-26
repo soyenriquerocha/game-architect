@@ -1,0 +1,15 @@
+{
+  "name": "juego",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juego 3D para celular.",
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/preferences": "9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}

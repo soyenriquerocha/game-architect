@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tres luces</title>
+<meta name="claude:search" content="Juego 3D corto: recorre una isla pequeña, prende tres luces antes de que se acabe el tiempo y vuelve a empezar. Se juega con teclado, mando o dedo.">
+<link rel="stylesheet" href="./estilo.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="vista" tabindex="0" aria-label="Vista del juego"></canvas>
+
+<section data-pantalla="titulo" class="pantalla abajo" hidden>
+  <h1>Tres luces</h1>
+  <p>Prende las tres luces de la isla antes de que se acabe el tiempo.</p>
+  <button class="principal" data-ir="jugando">Jugar</button>
+  <p class="pista" id="controles">Muévete con WASD o las flechas. Salta con espacio.</p>
+  <button data-ir="ajustes">Ajustes</button>
+</section>
+
+<section data-pantalla="jugando" class="marcador" hidden>
+  <p><b id="tiempo">60</b><span>segundos</span></p>
+  <p><b id="cuenta">0 de 3</b><span>luces</span></p>
+  <button id="pausar" aria-label="Pausa">Pausa</button>
+</section>
+
+<section data-pantalla="pausa" class="pantalla centro" role="dialog" aria-labelledby="t-pausa" hidden>
+  <h2 id="t-pausa">En pausa</h2>
+  <button class="principal" data-ir="jugando">Seguir</button>
+  <button id="reiniciar">Empezar de nuevo</button>
+  <button data-ir="ajustes">Ajustes</button>
+</section>
+
+<section data-pantalla="fin" class="pantalla centro" role="dialog" aria-labelledby="t-fin" hidden>
+  <h2 id="t-fin"></h2>
+  <p id="resumen"></p>
+  <button class="principal" id="otra">Jugar otra vez</button>
+  <button data-ir="titulo">Salir al inicio</button>
+</section>
+
+<section data-pantalla="ajustes" class="pantalla centro" role="dialog" aria-labelledby="t-aj" hidden>
+  <h2 id="t-aj">Ajustes</h2>
+  <label>Música <input type="range" min="0" max="1" step=".05" data-ajuste="musica"></label>
+  <label>Ambiente <input type="range" min="0" max="1" step=".05" data-ajuste="ambiente"></label>
+  <label>Efectos <input type="range" min="0" max="1" step=".05" data-ajuste="efectos"></label>
+  <label><input type="checkbox" data-ajuste="menosMovimiento"> Menos movimiento de cámara</label>
+  <label><input type="checkbox" data-ajuste="menosDestellos"> Menos destellos</label>
+  <label><input type="checkbox" data-ajuste="sinPrisa"> Jugar sin límite de tiempo</label>
+  <button class="principal" id="volver">Listo</button>
+</section>
+
+<div id="aviso" role="status"></div>
+<div id="carga">Preparando el juego</div>
+<script type="module">
+import('./juego.js').catch(e => { console.error(e); document.getElementById('carga').textContent = 'Este navegador no pudo iniciar el 3D. Prueba con una versión reciente de Chrome, Edge, Safari o Firefox.'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Llaves: nunca a git
+.env
+.env.*
+!.env.example
+# Dependencias y resultados locales
+node_modules/
+evals/results/
+# El ZIP para claude.ai lo arma scripts/hacer-zip.mjs
+/salida/
+# Sistema
+.DS_Store

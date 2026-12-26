@@ -1,0 +1,30 @@
+{
+  "TIPO": "escena",
+  "IDEA": "Quiero una escena 3D para ver, sin reglas: un bosque con lluvia.",
+  "NOMBRE_JUEGO": "Lluvia en el claro",
+  "SITUACIONES": [
+    "Gotas que abren círculos en el estanque.",
+    "Una ráfaga que dobla el pasto.",
+    "La niebla tapa y suelta los troncos del fondo.",
+    "Un pájaro cruza y se sacude en la banca.",
+    "La lluvia afloja y entra un poco de sol."
+  ],
+  "EMOCION": "calma",
+  "LUGAR": "Un claro de bosque con un estanque y una banca vacía, mientras llueve",
+  "DESTINO": "artefacto",
+  "ESTILO": "Verdes apagados, luz gris de mañana y reflejos en el suelo mojado",
+  "TAMANO": "XS",
+  "CAMARA": "Da la vuelta despacio al claro; se puede mover con el ratón o el dedo.",
+  "RITMO": "Lento: algo cambia cada diez segundos.",
+  "PANORAMA": [
+    "Alguien dejó la banca hace poco: todavía está seca de un lado."
+  ],
+  "REGLAS_MUNDO": [
+    "La lluvia nunca para, solo cambia de fuerza."
+  ],
+  "PODER": "Ninguno: aquí nadie actúa, solo se mira.",
+  "ABIERTO": [
+    "¿Quién estaba sentado ahí?"
+  ],
+  "TRATO": "tú"
+}
